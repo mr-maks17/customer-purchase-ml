@@ -17,13 +17,13 @@ RANDOM_STATE = 42
 
 
 def main():
-    # 1. Загрузка данных
+    # 1. Load the data
     data = pd.read_csv(DATA_PATH)
 
     X = data.drop(columns=['purchased'])
     y = data['purchased']
 
-    # 2. Определяем типы признаков
+    # 2. Define feature types
     numeric_features = [
         'age',
         'income',
@@ -35,13 +35,13 @@ def main():
         'gender'
     ]
 
-    # 3. Preprocessor
+    # 3. Build the preprocessor
     preprocessor = build_preprocessor(
         numeric_features,
         categorical_features
     )
 
-    # 4. Модели для сравнения
+    # 4. Models to compare
     models = {
         'LogisticRegression': LogisticRegression(max_iter=1000),
         'RandomForest': RandomForestClassifier(random_state=RANDOM_STATE),
@@ -75,10 +75,10 @@ def main():
             best_model = pipeline
             best_name = name
 
-    # 6. Обучение лучшей модели на всех данных
+    # 6. Train the best model on the full dataset
     best_model.fit(X, y)
 
-    # 7. Сохранение модели
+    # 7. Save the trained model
     joblib.dump(best_model, MODEL_PATH)
 
     print(f'\nBest model: {best_name}')

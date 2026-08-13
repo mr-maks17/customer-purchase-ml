@@ -6,7 +6,7 @@ from sklearn.preprocessing import StandardScaler, OneHotEncoder
 
 def build_preprocessor(numeric_features, categorical_features):
     """
-    Создаёт ColumnTransformer для обработки числовых и категориальных признаков
+    Build a ColumnTransformer for numerical and categorical features.
     """
 
     preprocessor = ColumnTransformer(

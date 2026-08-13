@@ -19,13 +19,13 @@ RANDOM_STATE = 42
 
 
 def main():
-    # 1. Загрузка данных
+    # 1. Load the data
     data = pd.read_csv(DATA_PATH)
 
     X = data.drop(columns=['purchased'])
     y = data['purchased']
 
-    # 2. Train / Test split
+    # 2. Split the data into training and test sets
     X_train, X_test, y_train, y_test = train_test_split(
         X,
         y,
@@ -34,13 +34,13 @@ def main():
         stratify=y
     )
 
-    # 3. Загрузка модели
+    # 3. Load the trained model
     model = joblib.load(MODEL_PATH)
 
-    # 4. Предсказания
+    # 4. Generate predictions
     y_pred = model.predict(X_test)
 
-    # 5. Метрики
+    # 5. Calculate evaluation metrics
     print('Evaluation results:\n')
 
     print(f'Accuracy:  {accuracy_score(y_test, y_pred):.4f}')
